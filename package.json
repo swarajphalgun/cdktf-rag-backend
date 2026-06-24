@@ -1,0 +1,31 @@
+{
+  "name": "cdktf-azure-rag-backend",
+  "version": "1.0.0",
+  "description": "RAG backend for analyzing CDKTF Azure repos: indexing, querying, drift detection, and client report generation",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate": "node src/db/migrate.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.105.0",
+    "@azure/arm-containerservice": "^25.3.0",
+    "@azure/arm-keyvault": "^5.0.0",
+    "@azure/arm-network": "^36.0.0",
+    "@azure/arm-resources": "^7.0.0",
+    "@azure/arm-sql": "^10.0.0",
+    "@azure/arm-storage": "^20.0.0",
+    "@azure/identity": "^4.13.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2",
+    "pg": "^8.22.0",
+    "pgvector": "^0.3.0",
+    "voyageai": "^0.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
