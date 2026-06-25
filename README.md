@@ -37,6 +37,8 @@ Azure ARM ─► Drift detector ─► match vs inventory ─► Claude (config 
 
 ## Setup
 
+> For a full local-and-Azure runbook (provisioning, app settings, TLS), see [DEPLOY.md](DEPLOY.md).
+
 ```bash
 cp .env.example .env       # fill in keys
 docker compose up          # starts pgvector + api, runs migrations

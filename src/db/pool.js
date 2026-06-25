@@ -4,7 +4,13 @@ import { config } from '../config.js';
 
 const { Pool } = pg;
 
-export const pool = new Pool({ connectionString: config.databaseUrl });
+// Azure Database for PostgreSQL Flexible Server requires TLS. Locally
+// (plain Postgres / the bundled pgvector container) SSL is off. Toggle with
+// DATABASE_SSL=true. If you have the Azure CA cert, prefer pinning it via
+// PGSSLROOTCERT and set rejectUnauthorized:true instead of the loose mode below.
+const ssl = config.database.ssl ? { rejectUnauthorized: false } : false;
+
+export const pool = new Pool({ connectionString: config.databaseUrl, ssl });
 
 // Register the pgvector type on every new connection so we can pass
 // JS arrays directly as `vector` parameters.

@@ -26,6 +26,11 @@ export const config = {
 
   databaseUrl: required('DATABASE_URL', 'postgresql://postgres:postgres@localhost:5432/cdktf_rag'),
 
+  database: {
+    // Enable TLS for managed Postgres (e.g. Azure Flexible Server). Off locally.
+    ssl: String(process.env.DATABASE_SSL || '').toLowerCase() === 'true',
+  },
+
   github: {
     token: process.env.GITHUB_TOKEN || null,
   },
