@@ -142,6 +142,14 @@ curl https://$APP.azurewebsites.net/health
 
 ## Notes
 
+- **Oryx "Couldn't detect a version for the platform 'nodejs'"**: the build
+  engine looks for `package.json` at the **root of the deployed archive**. Zip
+  from *inside* the project so there is no wrapper folder:
+  `cd cdktf-rag-backend && zip -r ../app.zip . -x ".git/*" "node_modules/*" ".env"`.
+  Verify with `unzip -l app.zip | head` — you should see `package.json` at the
+  top, not `cdktf-rag-backend/package.json`. Also set
+  `SCM_DO_BUILD_DURING_DEPLOYMENT=true` and `WEBSITE_NODE_DEFAULT_VERSION=~20`,
+  and keep `engines.node` pinned (`"20.x"`) rather than an open range.
 - **pgvector on Azure**: the extension is enabled via the `azure.extensions`
   server parameter (done above). The app's migration then runs
   `CREATE EXTENSION IF NOT EXISTS vector`.
