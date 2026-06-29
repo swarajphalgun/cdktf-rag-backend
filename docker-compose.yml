@@ -9,6 +9,9 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+        #Maps local init.sql into the container's automatic initialization folder
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
